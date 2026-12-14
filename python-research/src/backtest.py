@@ -30,7 +30,7 @@ def load_data() -> pd.DataFrame:
     if not all(column in data.columns for column in required_columns):
         raise ValueError("Historical data is missing required columns.")
 
-    data = data.dropna(subset=required_columns).copy()
+    data = data.dropna(subset=["Close"]).copy()
 
     return data
 
